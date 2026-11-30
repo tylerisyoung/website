@@ -4,6 +4,7 @@ pagetitle: "Market and Portfolio Analysis"
 output:
   html_document:
     theme: yeti
+    css: styles.css
 ---
 
 <!--

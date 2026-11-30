@@ -14,3 +14,6 @@ body::before {
     url("images/bg/paper-grain.jpg") 0 0 / 1500px 220px repeat,
     #efefed;
 }
+
+/* Keep dashboards and charts dot-free: solid panels over the paper */
+.fd, .hp { background: #ffffff; border-radius: 12px; padding: 16px 18px; }
