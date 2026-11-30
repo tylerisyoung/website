@@ -12,6 +12,10 @@ output:
 
 ---
 
+```{=html}
+<style>/* Photography: plain white background, no paper or dots */ html{background-color:#ffffff !important} body::before{display:none !important}</style>
+```
+
 <br>
 <br>
 
