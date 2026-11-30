@@ -16,7 +16,7 @@ navbar:
       href: datascience.html
     - text: "Financial Dashboard"
       href: FinancialDashboard.html
-    - text: "Health Pyramid"
+    - text: "Health"
       href: HealthPyramid.html
     - text: "Contact"
       href: Contact.html
