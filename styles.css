@@ -1,1 +1,16 @@
 /* Site-wide custom styles (referenced by every page). */
+
+/* Cream grain paper + fixed clustered dots (matches lightheartedhumans.com/links) */
+html { background-color: #efefed !important; }
+body { background: transparent !important; }
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("images/bg/lhh-dots.webp") center top / 1400px 1600px repeat,
+    url("images/bg/paper-grain.jpg") 0 0 / 1500px 220px repeat,
+    #efefed;
+}
