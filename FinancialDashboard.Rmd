@@ -7,6 +7,9 @@ output:
     css: styles.css
 ---
 
+```{=html}
+<style>/* Financial Dashboard: paper only, no dots */ body::before{background:url("images/bg/paper-grain.jpg") 0 0 / 1500px 220px repeat, #efefed !important}</style>
+```
 <!--
 Financial Dashboard. No API keys: the data file docs/data/markets.json is
 built by scripts/update_market_data.py (Yahoo Finance prices, FRED public
