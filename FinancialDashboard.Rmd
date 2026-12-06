@@ -231,7 +231,7 @@ CSVs) and refreshed every day by the GitHub Action in
   <h1>Financial Dashboard</h1>
   <div class="accent"></div>
   <div class="sub" id="fd-updated">Loading data…</div>
-  <div class="fperf"><div class="bxt">Fund Performance</div><div class="fv"><small>Year to date</small><b>&#8963; 11%</b></div></div>
+  <div class="fperf"><div class="bxt">Fund Performance</div><div class="fv"><small>Year to date</small><b style="color:#c0504d">&#8964; 30.1%</b><small style="font-size:.8rem;text-transform:none;letter-spacing:0">Current holdings vs. cost basis, Roth + Individual (Dec 5, 2026)</small></div></div>
   <div class="rec" id="fd-rec">Recommendation loading…</div>
   <div class="live">
     <div class="bxt">Live Tracker</div>
@@ -248,8 +248,9 @@ CSVs) and refreshed every day by the GitHub Action in
     <ul>
       <li><b>Pair trade portion of MRVL into UMAC</b></li>
       <li><b>Buy $UMAC with new capital</b></li>
-      <li><b>Old Growth Portfolio allocation:</b> FWDI 49.28%, TSLA 26.53%, SPCX 12.14%, MRVL 11.09%, UPXI 0.90%</li>
-      <li><b>New Growth Portfolio allocation:</b> FWDI 44.85%, TSLA 42.06%, UMAC 6.17%, MRVL 3.45%, SPCX 2.75%, UPXI 0.66%</li>
+      <li><b>Old Growth Portfolio allocation:</b> FWDI 44.85%, TSLA 42.06%, UMAC 6.17%, MRVL 3.45%, SPCX 2.75%, UPXI 0.66%</li>
+      <li><b>New Growth Portfolio allocation (Roth IRA):</b> SPCX 57.36%, FWDI 32.80%, UMAC 6.13%, MRVL 3.23%, UPXI 0.48%</li>
+      <li><b>Core Portfolio allocation (Individual):</b> FWDI 50.85%, SPCX 42.11%, UMAC 7.04% (plus cash)</li>
     </ul>
   </div>
   <br><br><br><br><br><br><br><br><br><br>
@@ -285,7 +286,7 @@ CSVs) and refreshed every day by the GitHub Action in
     <h3 class="pf-h">Sharpe ratio: Growth Portfolio</h3>
     <div class="pf-front"><canvas id="pf-front1"></canvas></div>
     <div class="pf-tot" id="pf-tot1"></div>
-    <div class="pf-note">Pale dots: 4,000 random mixes of the six Growth Portfolio holdings, plus each holding (labeled). Colored dots use each ticker's page-wide color. Dark diamond = Growth Portfolio (1); dark star = the highest-Sharpe mix (max 60% per name, 80% per category) (2).</div>
+    <div class="pf-note">Pale dots: 4,000 random mixes of the five Growth Portfolio holdings, plus each holding (labeled). Colored dots use each ticker's page-wide color. Dark diamond = Growth Portfolio (1); dark star = the highest-Sharpe mix (max 60% per name, 80% per category) (2).</div>
       </div>
       <div class="pg" data-t="Sharpe: core portfolio">
     <h3 class="pf-h">Sharpe ratio: core portfolio</h3>
@@ -1301,8 +1302,8 @@ CSVs) and refreshed every day by the GitHub Action in
   }
   // Chart 2 + table, Projected Growth: today's price vs median 2030 target
   // ---------- Portfolio & Sharpe ratio ----------
-  var CORE = { w: { "TSLA": 15, "FWDI": 10, "SOL-USD": 10, "UPXI": 5, "MRVL": 5, "MSTR": 20, "BTC-USD": 5, "UUUU": 20, "SILJ": 10 } };
-  var PORTFOLIO = { w: { FWDI: 44.85, TSLA: 42.06, UMAC: 6.17, MRVL: 3.45, SPCX: 2.75, UPXI: 0.66 } };
+  var CORE = { w: { "FWDI": 50.85, "SPCX": 42.11, "UMAC": 7.04 } };   // Individual account holdings, Dec 5, 2026 (cash excluded)
+  var PORTFOLIO = { w: { SPCX: 57.36, FWDI: 32.80, UMAC: 6.13, MRVL: 3.23, UPXI: 0.48 } };   // Roth IRA holdings, Dec 5, 2026 (cash excluded)
   var PF_COLORS = ["#5b8def", "#f2c46d", "#e07a7a", "#76bf94", "#a8c5f7", "#f5dfa6", "#eca7a7", "#b7e2c4", "#3d6fd6", "#e3b453", "#c75b5b", "#4f9d69"];
   var pfCharts = [];
   function psd(C) {   // nearest positive semi-definite matrix (Jacobi eigen-decomposition, eigenvalues floored)
