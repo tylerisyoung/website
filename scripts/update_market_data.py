@@ -20,8 +20,8 @@ TICKERS = [("BTC-USD", "Bitcoin"), ("SPY", "S&P 500 (SPY)"),
 TREASURY_ASOF = "2026-09-14"
 # (ticker, name, shares outstanding, BTC held)
 TREASURY = [(t, n, round(mc / p), q) for t, n, p, mc, q in [
-    ("MTPLF", "Metaplanet", 1.79, 2405411848, 43000),
-    ("MSTR", "Strategy", 160.85, 52690000000, 847666),
+    ("MTPLF", "Metaplanet", 1.79, 2405411848, 44000),
+    ("MSTR", "Strategy", 160.85, 52690000000, 852500),
     ("SPCX", "SpaceX", 146.82, 1990861138189, 18712),
     ("TSLA", "Tesla", 359.59, 1421876454039, 11509),
 ]]
@@ -49,15 +49,15 @@ def yahoo_shares(symbols):
     return {q["symbol"]: q.get("sharesOutstanding") for q in j["quoteResponse"]["result"]}
 
 # Balance sheets for "mNAV incl. debt" = (market cap + debt + preferred - cash) / coin value. USD, latest filings.
-BALANCE = {   # ticker: (debt incl. USD-settled convertible principal, preferred notional, cash, as of). USD, latest filings (Oct 2026 check).
-    "MSTR": (6.7535e9, 14.14e9, 6.02e9, "2026-09-27"),    # $6,713.7M converts + $39.8M secured debt; STRF/STRC/STRK/STRD/STRE notional; USD Reserve $5.02B + USD Cash $1.00B
-    "MTPLF": (466e6, 149.6e6, 8.5e6, "2026-06-30"),      # $414M BTC-backed facility + JPY 8.0B bond + BitBonds; MERCURY preferred JPY 23.61B; cash JPY 1.09B + USDC
+BALANCE = {   # ticker: (debt incl. USD-settled convertible principal, preferred notional, cash, as of). USD, latest filings (Dec 2026 check).
+    "MSTR": (6.7535e9, 14.11e9, 4.92e9, "2026-11-01"),    # $6.71B converts + $39.8M secured debt; preferred liquidation preference $14.11B (Sep 30 10-Q); USD Reserve $4.79B + USD Cash $132.7M (Nov 1, after STRC buybacks)
+    "MTPLF": (415e6, 149.6e6, 8.5e6, "2026-11-02"),      # $414M BTC-backed facility + BitBonds; JPY 8.0B bond redeemed early Nov 2, 2026; MERCURY preferred JPY 23.61B; cash JPY 1.09B + USDC (June)
     "FWDI": (167.5e6, 0, 7.29e6, "2026-09-30"),          # Galaxy USD loans ("institutional debt"); no converts
     "DFDV": (154.07e6, 15.8e6, 4.335e6, "2026-06-30"),   # $126.05M converts + $28.0M USD/stablecoin borrowings; CHAD preferred (Sep 2026); SOL-denominated loans in COIN_OWED
-    "UPXI": (60.99e6, 0, 5.78e6, "2026-06-30"),          # BitGo facility $57.3M + SBA $3.7M; the $166.4M converts settle in shares or SOL (see CONVERTS)
+    "UPXI": (61.0e6, 0, 6.4e6, "2026-09-30"),            # treasury facility $57.3M (7.5% since Sep 2026) + SBA ~$3.7M; cash $6.4M; converts settle in shares or SOL (see CONVERTS)
     "HSDT": (0, 0, 16.6e6, "2026-09-30"),                # no debt; $2.3M cash (9/24) + ~$14.3M Sept offering
-    "TSLA": (9.34e9, 0, 43.52e9, "2026-06-30"),          # cash incl. short-term investments
-    "SPCX": (39.71e9, 0, 100.01e9, "2026-06-30"),        # cash + short-term investments
+    "TSLA": (9.5e9, 0, 45.4e9, "2026-09-30"),            # debt and finance leases; cash and investments (Q3 2026)
+    "SPCX": (39.0e9, 0, 89.9e9, "2026-09-30"),           # debt and finance leases; cash $51.3B + marketable securities $38.6B (Q3 2026)
 }
 
 # Convertibles: [principal (USD), conversion price per share (USD), SOL returned if not converted (0 = repaid in dollars), counted in "debt" or "pref"].
@@ -73,15 +73,15 @@ CONVERTS = {
 # Holdings and share counts from the latest filings/press releases; these win over the monthly CoinGecko/Yahoo refresh.
 # Share counts include pre-funded and penny warrants (effectively shares).
 FILED = {
-    "MSTR": {"qty": 847666, "shares": 421970000, "asof": "2026-09-27"},
-    "MTPLF": {"qty": 43000, "shares": 1364255696, "asof": "2026-09-30"},
+    "MSTR": {"qty": 852500, "shares": 421970000, "asof": "2026-11-29"},    # 8-K Nov 30, 2026; shares from the Sep 30 10-Q (Class A 402.3M + Class B)
+    "MTPLF": {"qty": 44000, "shares": 1364255696, "asof": "2026-09-30"},   # unchanged through mid-Nov
     "FWDI": {"qty": 8501298, "shares": 105535801, "asof": "2026-09-30"},    # fully diluted (incl. pre-funded/penny warrants)
-    "DFDV": {"qty": 2538010, "asof": "2026-09-28"},
-    "UPXI": {"qty": 2340150, "shares": 89094774, "asof": "2026-06-30"},     # incl. 1,084,176 SOL set aside for the notes; 82.1M shares + 6.99M pre-funded warrants
+    "DFDV": {"qty": 2609829, "asof": "2026-11-09"},
+    "UPXI": {"qty": 2350000, "shares": 88855392, "asof": "2026-09-30"},     # "approximately 2.35M SOL" incl. SOL set aside for the notes; 88.86M common shares (Nov 10, 2026)
     "HSDT": {"qty": 2320000, "shares": 88916449, "asof": "2026-09-30"},     # "2.3M SOL"; 65.1M shares + 23.8M pre-funded/advisor warrants
 }
 
-COIN_OWED = {"DFDV": (61.75e6, "2026-06-30")}   # SOL-denominated term loans ($5.5M) and DeFi borrowings ($56.25M)
+COIN_OWED = {"DFDV": (57.46e6, "2026-09-30")}   # 487,000 SOL of SOL-denominated borrowings at Sep 30, 2026 (x $117.99 SOL close)
 
 # Treasury companies: price history is cut to start when each became a coin treasury, so older,
 # unrelated business history (and its reverse splits) doesn't distort the charts, ratios or all-time highs.
@@ -92,7 +92,7 @@ TREASURY_START = {"MSTR": "2020-08-11", "MTPLF": "2024-04-08", "DFDV": "2025-04-
 TREASURY_HIST = [("MTPLF", "Metaplanet (MTPLF)"), ("HSDT", "Solana Company (HSDT)")]
 AUX = [("SI=F", "Silver (futures, $/oz)")]   # used only to convert silver targets to SLV
 
-# Price targets for the "Projected Growth" ranking (checked 2026-09-28).
+# Price targets for the "Projected Growth" ranking (checked 2026-09-28; crypto, S&P 500 and gold 12-month targets and uranium spot refreshed 2026-12-05).
 # Rules: base cases only (no bear/bull scenarios); published within about the last two years;
 # at least 3 forecasters per asset. Every source is listed on the page with its link.
 #   long  = 2030 targets (a 2029 or "long-term" call counts as 2030; the horizon is shown on the page)
@@ -107,7 +107,7 @@ import statistics
 USER_INPUT = {"BTC-USD": None, "ETH-USD": None, "SOL-USD": None, "SPY": None, "GC=F": None, "SLV": None, "HG=F": None,
               "TSLA": None, "SPCX": None, "NVDA": None, "AVGO": None, "MU": None, "MRVL": None, "UMAC": None, "MP": None, "UUUU": None, "SILJ": None}
 
-TARGETS_ASOF = "2026-09-28"   # date the targets were checked; sector targets are locked to prices on this date
+TARGETS_ASOF = "2026-12-05"   # date the targets were checked; sector targets are locked to prices on this date
 MON = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 def hdate(h, date):
     """Target date for a ~12-month forecast, so the page can rescale it to exactly 12 months from today."""
@@ -148,38 +148,37 @@ TARGETS = {
         S("Finder expert panel", 490000, "end-2030", "2026-04", FINDER, "Panel average"),
         S("Bernstein (Gautam Chhugani)", 300000, "2029", "2026-08", "https://www.theblock.co/news/markets/2026-08-26-bernstein-sees-bitcoin-reaching-150000-by-mid-2027-amid-debasement-trade-but-cuts-strategy-target-to-350-412778", "Base path")],
       "short": [
-        S("Bernstein (Gautam Chhugani)", 150000, "mid-2027", "2026-08", "https://www.theblock.co/news/markets/2026-08-26-bernstein-sees-bitcoin-reaching-150000-by-mid-2027-amid-debasement-trade-but-cuts-strategy-target-to-350-412778"),
-        S("Citi", 82000, "12 months", "2026-07", "https://www.coindesk.com/markets/2026/07/01/citi-slashes-12-month-bitcoin-ether-targets-as-etf-flows-dry-up", "Base case"),
-        S("Galaxy Digital (Alex Thorn)", 250000, "end-2027", "2025-12", "https://www.coindesk.com/markets/2025/12/21/galaxy-digital-s-head-of-research-explains-why-bitcoin-s-outlook-is-so-uncertain-in-2026"),
-        S("Tom Lee (Fundstrat)", 150000, "end-2026", "2026-08", "https://www.foreignpolicyjournal.com/2026/08/30/bitmine-nasdaq-bmnr-chairman-tom-lee-sets-6000-ethereum-price-target-as-bitcoin-eyes-150000/"),
-        S("Finder expert panel", 127000, "end-2026", "2026-04", FINDER, "Panel average")]},
+        S("Bernstein (Gautam Chhugani)", 150000, "mid-2027", "2026-08", "https://www.theblock.co/news/markets/2026-08-26-bernstein-sees-bitcoin-reaching-150000-by-mid-2027-amid-debasement-trade-but-cuts-strategy-target-to-350-412778", "Base case"),
+        S("Citi (Alex Saunders)", 113000, "Oct-2027", "2026-10", "https://www.webull.com/news/15935352413548544", "12-month target issued Oct 2, 2026 (as compiled by 24/7 Wall St, Nov 16)"),
+        S("Siebert Financial (Brian Vieten)", 175000, "2027", "2026-10", "https://www.webull.com/news/15935352413548544", "As compiled by 24/7 Wall St, Nov 16"),
+        S("Galaxy Digital (Alex Thorn)", 250000, "end-2027", "2026-10", "https://www.webull.com/news/15935352413548544", "Reaffirmed Oct 30, 2026")]},
     "ETH-USD": {"kind": "direct", "unit": "$", "long": [
         S("Standard Chartered (Geoff Kendrick)", 40000, "end-2030", "2026-02", "https://www.coindesk.com/markets/2026/01/12/standard-chartered-predicts-ether-will-outperform-bitcoin-hit-usd40-000-by-2030"),
         S("Bitwise (Matt Hougan)", 10000, "2030", "2025-11", "https://www.dlnews.com/articles/markets/eth-price-beyond-10000-by-2030-says-bitwise/", "\"$10,000+\""),
         S("Finder expert panel", 8488, "end-2030", "2026-04", FINDER, "Panel average")],
       "short": [
-        S("Standard Chartered (Geoff Kendrick)", 4000, "end-2026", "2026-02", "https://finance.yahoo.com/markets/crypto/articles/standard-chartered-cuts-ethereum-target-122316608.html"),
-        S("Citi", 2240, "12 months", "2026-07", "https://www.coindesk.com/markets/2026/07/01/citi-slashes-12-month-bitcoin-ether-targets-as-etf-flows-dry-up", "Base case"),
-        S("Tom Lee (Fundstrat)", 6000, "end-2026", "2026-08", "https://www.foreignpolicyjournal.com/2026/08/30/bitmine-nasdaq-bmnr-chairman-tom-lee-sets-6000-ethereum-price-target-as-bitcoin-eyes-150000/"),
-        S("Finder expert panel", 3263, "end-2026", "2026-04", FINDER, "Panel average")]},
+        S("Standard Chartered (Geoff Kendrick)", 10000, "end-2027", "2026-05", "https://finance.yahoo.com/markets/crypto/articles/ethereum-still-reach-4-950-164048023.html", "Reaffirmed May 28, 2026"),
+        S("Citi", 2240, "12 months", "2026-07", "https://www.coindesk.com/markets/2026/07/01/citi-slashes-12-month-bitcoin-ether-targets-as-etf-flows-dry-up", "Base case")]},
     "SOL-USD": {"kind": "direct", "unit": "$", "long": [
         S("Personal predictions", 2153, "2030", "2026-10", "", PP_NOTE + "; 2032: $2,970"),
         S("Standard Chartered (Geoff Kendrick)", 2000, "end-2030", "2026-02", "https://www.theblock.co/news/markets/2026-02-03-standard-chartered-cuts-solana-2026-target-shift-memecoins-micropayments-388248", "Reaffirmed Aug 2026"),
         S("Finder expert panel", 586, "end-2030", "2026-04", FINDER, "Panel average")],
       "short": [
-        S("Standard Chartered (Geoff Kendrick)", 135, "end-2026", "2026-07", "https://en.bitcoinsistemi.com/standard-chartered-shares-year-end-2026-price-targets-for-bitcoin-ethereum-and-solana/"),
-        S("Standard Chartered (Geoff Kendrick)", 400, "end-2027", "2026-02", "https://cryptonews.com/news/standard-chartered-revises-solana-targets/", "From the Feb 2026 path"),
-        S("Finder expert panel", 182, "end-2026", "2026-04", FINDER, "Panel average")]},
+        S("Standard Chartered (Geoff Kendrick)", 400, "end-2027", "2026-02", "https://www.theblock.co/news/markets/2026-02-03-standard-chartered-cuts-solana-2026-target-shift-memecoins-micropayments-388248", "Maintained in later coverage")]},
     "SPY": {"kind": "direct", "unit": "$", "long": [
         spx("Yardeni Research", 10000, "end-2029", "2025"),
         spx("Trivariate Research", 10000, "2030", "2025"),
         spx("Sanctuary Wealth", 11500, "2030", "2025", "", "midpoint of 10,000-13,000")],
       "short": [
-        spx("Jefferies", 9000, "end-2027", "2026-09", "https://finance.yahoo.com/markets/stocks/articles/jefferies-sets-jaw-dropping-p-144911441.html"),
-        spx("Wells Fargo Investment Institute", 8700, "2027", "2026-06", "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-p-500-target-164700713.html", "midpoint of 8,600-8,800"),
-        spx("Yardeni Research", 8400, "mid-2027", "2026-09", "https://stocktwits.com/news-articles/markets/equity/ed-yardeni-says-phenomenal-earnings-keep-bull-case-intact-but-pushes-his-s-and-p-500-target-of-8-400-to-mid-2027/cZMStMIRBQK"),
-        spx("UBS Global Wealth Management", 8400, "mid-2027", "2026-08", "https://www.bitget.com/news/detail/12560605712730"),
-        spx("Morgan Stanley (Mike Wilson)", 8300, "12 months", "2026-05", "https://www.investing.com/news/stock-market-news/morgan-stanley-ups-sp-500-price-target-to-8300-on-robust-earnings-4683562")]},
+        spx("Deutsche Bank", 9000, "end-2027", "2026-11", "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-target-wall-street-split-on-how-the-benchmark-index-will-move-in-2027/cNbHcnER9lh"),
+        spx("UBS (Keith Parker)", 8900, "end-2027", "2026-11", "https://fourweekmba.com/ai-goldmans-2027-sp-8700-ties-two-rivals-17-over-the-close/"),
+        spx("Goldman Sachs (Ben Snider)", 8700, "end-2027", "2026-11", "https://fourweekmba.com/ai-goldmans-2027-sp-8700-ties-two-rivals-17-over-the-close/"),
+        spx("Morgan Stanley (Mike Wilson)", 8700, "end-2027", "2026-11", "https://fourweekmba.com/ai-goldmans-2027-sp-8700-ties-two-rivals-17-over-the-close/"),
+        spx("Barclays (Venu Krishna)", 8700, "end-2027", "2026-11", "https://fourweekmba.com/ai-goldmans-2027-sp-8700-ties-two-rivals-17-over-the-close/"),
+        spx("Société Générale", 8500, "end-2027", "2026-12", "https://www.bnnbloomberg.ca/markets/s-p-500/2026/12/01/major-brokerages-see-sp-500-index-extending-gains-in-2027/"),
+        spx("JPMorgan", 8200, "end-2027", "2026-11", "https://investinglive.com/stock-market-update/jpmorgan-s-8-200-s-p-500-target-for-2027-sits-below-peers-as-fed-risk-tempers-ai-upside/"),
+        spx("Wells Fargo (Ohsung Kwon)", 8200, "end-2027", "2026-11", "https://fourweekmba.com/ai-goldmans-2027-sp-8700-ties-two-rivals-17-over-the-close/"),
+        spx("Bank of America (Savita Subramanian)", 7800, "end-2027", "2026-11", "https://investinglive.com/stock-market-update/bofa-sees-s-p-500-at-7-800-by-end-2027-a-target-that-only-takes-it-back-to-october/")]},
     "GC=F": {"kind": "direct", "unit": "gold $/oz", "long": [
         S("Bernstein (Bob Brackett)", 5600, "2030", "2026-09", "https://www.investing.com/news/commodities-news/bernstein-unveils-new-gold-price-forecast-for-2030-4908919"),
         S("Yardeni Research", 10000, "end-2029", "2026-03", "https://uk.finance.yahoo.com/news/yardeni-sticks-long-term-gold-114209690.html"),
@@ -187,10 +186,11 @@ TARGETS = {
         S("In Gold We Trust (Incrementum)", 8900, "end-2030", "2026-05", "https://www.bullionstar.com/blogs/bullionstar/in-gold-we-trust-2026-key-takeaways-for-gold-investors/", "Their adopted working scenario"),
         S("JPMorgan", 4500, "long-term", "2026-02", "https://www.investing.com/news/economy-news/factboxjp-morgan-raises-longterm-gold-price-forecast-15-to-4500-an-ounce-4523574")],
       "short": [
-        S("Goldman Sachs", 5400, "end-2027", "2026-09", "https://www.investing.com/news/commodities-news/what-fed-rate-hikes-mean-for-gold-prices-in-2027-according-to-goldman-4907014"),
-        S("UBS", 5400, "Sep-2027", "2026-09", "https://www.investing.com/news/commodities-news/ubs-expects-gold-volatility-near-term-remains-constructive-on-12month-outlook-4905873"),
+        S("Goldman Sachs", 4650, "end-2027", "2026-11", "https://investinglive.com/commodities/goldman-s-second-gold-forecast-downgrade-in-a-month-turns-its-bear-case-into-the-base-case/", "Cut from $4,800 (and $5,400 before that)"),
+        S("UBS", 5000, "end-2027", "2026-11", "https://investinglive.com/commodities/ubs-sees-gold-at-5-000-by-end-2027-well-above-goldman-s-4-650-call/"),
+        S("CIBC", 5200, "2027 avg", "2026-11", "https://investinglive.com/commodities/ubs-sees-gold-at-5-000-by-end-2027-well-above-goldman-s-4-650-call/"),
+        S("LBBW", 4800, "end-2027", "2026-11", "https://meltvalue.com/gold-price-forecast"),
         S("OCBC", 4820, "Sep-2027", "2026-07", "https://finance.yahoo.com/markets/commodities/articles/ocbc-cuts-gold-silver-forecasts-135236505.html"),
-        S("World Bank", 4300, "2027 avg", "2026-04", WB),
         S("Australia Resources & Energy Quarterly", 4862, "FY2026-27", "2026-07", REQ)]},
     "SLV": {"kind": "proxy", "of": "SI=F", "unit": "silver $/oz", "long": [
         S("InvestingHaven", 82, "2030", "2026", "https://investinghaven.com/forecasts/silver-price-prediction/", "Independent forecaster"),
@@ -216,8 +216,8 @@ TARGETS = {
         S("BofA", LB(13501), "2027 avg", "2026-05", "https://thebull.com.au/news/copper-price-target-for-2027-raised-as-supply-crisis-deepens/", "$13,501/t"),
         S("Macquarie", LB(11000), "Q3-2027", "2026", "https://www.mining.com/macquarie-says-copper-price-rally-still-running-ahead-of-reality/", "$11,000/t"),
         S("Citi", LB(15000), "12 months", "2026-06", "https://www.cnbc.com/2026/06/01/citi-bullish-copper-forecast-metals-prices.html", "$15,000/t")]},
-    # Uranium $/lb: sector outlook used for Energy Fuels (UUUU). Spot $89.30 (Trading Economics, 2026-09-28)
-    "URANIUM": {"kind": "sector", "unit": "uranium $/lb", "spot": 89.30, "long": [
+    # Uranium $/lb: sector outlook used for Energy Fuels (UUUU). Spot $89.95 (Trading Economics, 2026-11-20)
+    "URANIUM": {"kind": "sector", "unit": "uranium $/lb", "spot": 89.95, "long": [
         S("Morgans", 102.5, "2030", "2026-05", "https://fnarena.com/index.php/2026/05/26/uranium-week-structural-bull-cycle-intact/", "~$100 FY29, $105-110 FY31"),
         S("Jefferies (Mitch Ryan)", 95, "long-term", "2026-09", "https://ca.finance.yahoo.com/news/jefferies-raises-long-term-uranium-123608225.html"),
         S("Macquarie", 95, "long-term", "2026-05", "https://fnarena.com/index.php/2026/05/26/uranium-week-structural-bull-cycle-intact/"),
