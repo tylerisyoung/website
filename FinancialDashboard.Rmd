@@ -246,8 +246,8 @@ CSVs) and refreshed every day by the GitHub Action in
   <div class="trades">
     <h3 class="bxt">Weekly trades &amp; allocations</h3>
     <ul>
-      <li><b>Pair trade portion of MRVL into UMAC</b></li>
-      <li><b>Buy $UMAC with new capital</b></li>
+      <li><b>Pair trade TSLA into SPCX</b></li>
+      <li><b>Bought $FWDI, $SPCX &amp; $UMAC with new capital</b></li>
       <li><b>Old Growth Portfolio allocation:</b> FWDI 44.85%, TSLA 42.06%, UMAC 6.17%, MRVL 3.45%, SPCX 2.75%, UPXI 0.66%</li>
       <li><b>New Growth Portfolio allocation (Roth IRA):</b> SPCX 57.36%, FWDI 32.80%, UMAC 6.13%, MRVL 3.23%, UPXI 0.48%</li>
       <li><b>Core Portfolio allocation (Individual):</b> FWDI 50.85%, SPCX 42.11%, UMAC 7.04% (plus cash)</li>
